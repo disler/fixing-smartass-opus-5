@@ -26,11 +26,11 @@ compare name:
     PROMPT="explain zucks ai manifesto: $DIR/ai_docs/zuck-thefutureisforeveryone.md"
     
     # clear previous herdr
-    herdr workspace list | jq -r '.result.workspaces[] | select(.label == "compare-{{name}}") | .workspace_id' | while read -r OLD; do herdr workspace close "$OLD"; done
+    herdr workspace list | jq -r '.result.workspaces[] | select(.label == "compare-{{name}}") | .workspace_id' | tr -d '\r' | while read -r OLD; do herdr workspace close "$OLD"; done
     
     # open two herdr panes
-    read -r WS ROOT < <(herdr workspace create --cwd "$DIR" --label "compare-{{name}}" --no-focus | jq -r '.result | "\(.workspace.workspace_id) \(.root_pane.pane_id)"')
-    RIGHT=$(herdr pane split "$ROOT" --direction right --cwd "$DIR" --no-focus | jq -r '.result.pane.pane_id')
+    read -r WS ROOT < <(herdr workspace create --cwd "$DIR" --label "compare-{{name}}" --no-focus | jq -r '.result | "\(.workspace.workspace_id) \(.root_pane.pane_id)"' | tr -d '\r')
+    RIGHT=$(herdr pane split "$ROOT" --direction right --cwd "$DIR" --no-focus | jq -r '.result.pane.pane_id' | tr -d '\r')
     
     # rename
     herdr pane rename "$ROOT" smart-ass-opus-5
@@ -65,11 +65,11 @@ pi-compare name:
     PROMPT="explain zucks ai manifesto: $DIR/ai_docs/zuck-thefutureisforeveryone.md"
 
     # clear previous herdr
-    herdr workspace list | jq -r '.result.workspaces[] | select(.label == "pi-compare-{{name}}") | .workspace_id' | while read -r OLD; do herdr workspace close "$OLD"; done
+    herdr workspace list | jq -r '.result.workspaces[] | select(.label == "pi-compare-{{name}}") | .workspace_id' | tr -d '\r' | while read -r OLD; do herdr workspace close "$OLD"; done
 
     # open two herdr panes
-    read -r WS ROOT < <(herdr workspace create --cwd "$DIR" --label "pi-compare-{{name}}" --no-focus | jq -r '.result | "\(.workspace.workspace_id) \(.root_pane.pane_id)"')
-    RIGHT=$(herdr pane split "$ROOT" --direction right --cwd "$DIR" --no-focus | jq -r '.result.pane.pane_id')
+    read -r WS ROOT < <(herdr workspace create --cwd "$DIR" --label "pi-compare-{{name}}" --no-focus | jq -r '.result | "\(.workspace.workspace_id) \(.root_pane.pane_id)"' | tr -d '\r')
+    RIGHT=$(herdr pane split "$ROOT" --direction right --cwd "$DIR" --no-focus | jq -r '.result.pane.pane_id' | tr -d '\r')
 
     # rename
     herdr pane rename "$ROOT" smart-ass-pi-opus-5
